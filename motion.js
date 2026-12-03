@@ -13,7 +13,6 @@ const scenes = [
   {name: "pixel", style: {clipPath: "inset(0 100% 0 0)"}, easing: "steps(9,end)"},
   {name: "press", style: {transform: "scaleY(.28)", clipPath: "inset(35% 0)"}},
   {name: "pop", style: {transform: "rotate(10deg) scale(.63)"}, easing: "cubic-bezier(.2,1.28,.42,1)"},
-  {name: "clay", style: {transform: "perspective(800px) rotateX(-52deg) translateY(.1em)"}},
   {name: "wire", style: {clipPath: "inset(-40% 49%)", transform: "scaleX(1.25)"}},
   {name: "mono", style: {clipPath: "inset(0 100% 0 0)", transform: "translateX(-.08em)"}, easing: "steps(7,end)"},
   {name: "editorial", style: {transform: "translateY(-.18em) scaleY(1.22)", clipPath: "inset(65% -30% -30%)"}},
@@ -27,7 +26,7 @@ const scenes = [
   {name: "cyan-cut", style: {clipPath: "inset(-35% 100% -35% -35%)", transform: "translateX(.14em)"}},
   {name: "safety-orange", style: {transform: "scaleY(1.55) translateY(-.17em)", clipPath: "inset(0 -35% 55%)"}},
   {name: "signal", style: {transform: "translateY(.35em)", clipPath: "inset(0 -35% 92%)"}, easing: "steps(6,end)"},
-  {name: "magenta-ink", style: {transform: "perspective(700px) rotateY(45deg)"}},
+  {name: "magenta-ink", style: {transform: "skewX(-12deg) translateX(.12em)"}},
   {name: "royal-blue", style: {transform: "scaleX(1.23) translateX(-.25em)"}},
   {name: "laser-red", style: {clipPath: "inset(-35% 45%)", transform: "skewX(25deg)"}},
   {name: "acid-pink", style: {transform: "scale(.84) skewX(18deg)", clipPath: "inset(-40% 50%)"}},
@@ -35,25 +34,38 @@ const scenes = [
   {name: "letterpress", style: {transform: "translateY(-.18em)"}},
   {name: "marker", style: {clipPath: "inset(-40% 100% -40% -40%)", transform: "rotate(3deg)"}},
   {name: "split-ink", style: {clipPath: "inset(0 -40% 100%)", transform: "translateY(-.13em)"}},
-  {name: "translucent", style: {transform: "scale(1.18)"}},
-  {name: "varnish", style: {transform: "perspective(800px) rotateY(-36deg)"}},
   {name: "woodtype", style: {transform: "scaleY(.52) translateY(.24em)"}, easing: "cubic-bezier(.2,1.18,.42,1)"},
   {name: "tower", style: {clipPath: "inset(48% -30%)", transform: "scaleY(.46)"}},
   {name: "highlighter", style: {transform: "translateY(.17em) rotate(4deg)"}},
   {name: "double-underline", style: {clipPath: "inset(0 -40% 100%)", transform: "translateY(-.17em)"}},
-  {name: "embossed", style: {transform: "perspective(760px) rotateX(-40deg) scale(.89)"}},
   {name: "warm-ink", style: {transform: "translateX(-.15em) rotate(4deg)"}},
-  {name: "neon-tube", style: {transform: "scale(.87)"}},
   {name: "cobalt-chisel", style: {transform: "translateX(-.19em) skewX(-16deg)"}},
   {name: "lime-stripe", style: {transform: "translateY(.12em)"}},
   {name: "oxblood", style: {transform: "translateY(-.12em) scaleY(1.13)"}},
-  {name: "porcelain", style: {transform: "perspective(800px) rotateX(28deg) scale(.9)"}},
   {name: "risograph", style: {transform: "translateX(.1em) rotate(-5deg)"}},
   {name: "slate", style: {transform: "scaleX(1.12) translateX(.095em)"}},
-  {name: "ticket", style: {clipPath: "inset(-40% 100% -40% -40%)"}, easing: "steps(7,end)"}
+  {name: "ticket", style: {clipPath: "inset(-40% 100% -40% -40%)"}, easing: "steps(7,end)"},
+  {name: "ascii", style: {clipPath: "inset(0 100% 0 0)"}, easing: "steps(20,end)"},
+  {name: "landscape", style: {clipPath: "inset(100% -40% 0)"}},
+  {name: "upside-down", style: {transform: "rotate(-22deg) scale(.9)"}},
+  {name: "mirror", style: {transform: "scaleX(.18)"}},
+  {name: "backwards", text: "CEELPOL", style: {transform: "translateX(.21em)"}},
+  {name: "punch-card", style: {clipPath: "inset(0 -40% 100%)"}, easing: "steps(6,end)"},
+  {name: "off-register", style: {transform: "translateY(.16em) rotate(-3deg)"}},
+  {name: "redaction", style: {clipPath: "inset(34% -40%)", transform: "scaleX(1.08)"}}
 ];
 const title = document.querySelector("h1");
 const word = title.querySelector("span");
+const textNode = word.firstChild;
+const wordmark = textNode.data;
+const ascii = document.querySelector("pre");
+ascii.textContent = Array.from({length: 9}, (_, y) =>
+  Array.from(wordmark, (letter, index) =>
+    (glyphs[letter][y] ?? "00000").replace(/./g, (bit, x) =>
+      bit === "1" ? "#+=@"[(index + x + y) % 4] : " "
+    )
+  ).join(" ")
+).join("\n");
 const baseline = word.querySelector("i");
 const measurement = document.createElement("canvas").getContext("2d");
 const layouts = new Map();
@@ -105,7 +117,7 @@ function nextScene() {
 }
 
 function fitWord() {
-  if (current.name === "pixel") return;
+  if (current.name === "pixel" || current.name === "ascii") return;
   let layout = layouts.get(current.name);
   if (!layout) {
     const font = getComputedStyle(word);
@@ -140,9 +152,10 @@ function schedule() {
 function show(scene) {
   current = scene;
   document.body.dataset.scene = scene.name;
+  textNode.data = scene.text ?? wordmark;
   fitWord();
   if (!reducedMotion.matches) {
-    const target = scene.name === "pixel" ? canvas : word;
+    const target = scene.name === "pixel" ? canvas : scene.name === "ascii" ? ascii : word;
     const end = scene.polygon
       ? {...settled, clipPath: "polygon(-40% -40%, 150% -40%, 130% 140%, -40% 140%)"}
       : scene.style.clipPath ? {...settled, clipPath: "inset(-40%)"} : settled;
@@ -156,7 +169,7 @@ function show(scene) {
 
 async function advance() {
   const request = ++sequence;
-  const target = current.name === "pixel" ? canvas : title;
+  const target = current.name === "pixel" ? canvas : current.name === "ascii" ? ascii : title;
   transition = target.animate(
     [{opacity: 1}, {opacity: 0}],
     {duration: 160, easing: "ease-in", fill: "forwards"}

@@ -57,15 +57,6 @@ canvas {
   letter-spacing: -0.053em;
 }
 [data-scene="pop"] h1 span { rotate: -6deg }
-[data-scene="clay"] { --paper: #d9a18a; --ink: #ffe0c7 }
-[data-scene="clay"] h1 {
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  text-shadow: 0 .009em #fff1dd, .01em .022em #c67e6c,
-    .018em .039em #af6555, .026em .054em #a4584d,
-    .055em .08em .055em #7d3c3b69;
-}
 [data-scene="wire"] { --paper: #18244a; --ink: #d7e6ff }
 [data-scene="wire"] h1 {
   font-weight: 500;
@@ -219,7 +210,6 @@ canvas {
   font-family: Rockwell, "American Typewriter", Georgia, serif;
   font-weight: 900;
   letter-spacing: -0.041em;
-  text-shadow: 0 .009em #fff2cf, 0 -.009em #32180d;
 }
 
 [data-scene="marker"] { --paper: #193db6; --ink: #fff582 }
@@ -245,29 +235,7 @@ canvas {
   scale: 1 1.17;
 }
 
-[data-scene="translucent"] { --paper: #163944; --ink: #b2f5e5 }
-[data-scene="translucent"] h1 {
-  letter-spacing: .006em;
-  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800;
-}
-[data-scene="translucent"] h1 span {
-  padding: .13em .16em;
-  color: transparent;
-  background: linear-gradient(155deg, #e1fff6, #5eb7b3 43%, #285966 67%, #91d7cf);
-  background-clip: text;
-  -webkit-text-stroke: .004em #b2f5e5;
-}
 
-[data-scene="varnish"] { --paper: #391324; --ink: #ff8a9f }
-[data-scene="varnish"] h1 {
-  font-family: Georgia, serif;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.043em;
-  text-shadow: .005em .009em #ffb8c7, .018em .028em #a53454, .031em .045em #6d203a;
-}
-[data-scene="varnish"] h1 span { rotate: 4deg }
 
 [data-scene="woodtype"] { --paper: #f6a940; --ink: #2f2816 }
 [data-scene="woodtype"] h1 {
@@ -298,7 +266,7 @@ h1 span { pointer-events: none }
   position: absolute;
   z-index: -1;
   inset: 39% -1% 10% 3%;
-  background: linear-gradient(180deg, #e5ff4c 0 13%, #d9ff00 18% 81%, #d1f500 93%);
+  background: #d9ff00;
   clip-path: polygon(1% 14%, 98% 0, 100% 81%, 0 100%, 2% 57%);
   rotate: -4deg;
   animation: marker-stroke .74s .16s backwards cubic-bezier(.22,.55,.36,1);
@@ -325,12 +293,6 @@ h1 span { pointer-events: none }
 }
 @keyframes ink-sweep { from { scale: 0 1 } }
 
-[data-scene="embossed"] { --paper: #ddd9ca; --ink: #dad5c5 }
-[data-scene="embossed"] h1 {
-  font-family: "Rockwell Extra Bold", Georgia, serif;
-  font-weight: 900;
-  text-shadow: -.009em -.014em .012em #fff9e6, .015em .022em .025em #81776a, .04em .05em .078em #63584965;
-}
 [data-scene="warm-ink"] { --paper: #332d27; --ink: #ddd1bc }
 [data-scene="warm-ink"] h1 {
   font-family: Baskerville, Georgia, serif;
@@ -340,13 +302,6 @@ h1 span { pointer-events: none }
 }
 [data-scene="warm-ink"] h1 span {
   rotate: -7deg;
-}
-[data-scene="neon-tube"] { --paper: #111618; --ink: #eafff4 }
-[data-scene="neon-tube"] h1 { font-weight: 450; letter-spacing: -0.031em }
-[data-scene="neon-tube"] h1 span {
-  color: transparent;
-  -webkit-text-stroke: clamp(1px, .29vw, 4px) var(--ink);
-  filter: drop-shadow(0 0 .026em #55ffad) drop-shadow(0 0 .07em #03ce77);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,13 +332,6 @@ h1 span { pointer-events: none }
 }
 [data-scene="oxblood"] h1 span { scale: .9 1.58 }
 
-[data-scene="porcelain"] { --paper: #7087bd; --ink: #f6f4dc }
-[data-scene="porcelain"] h1 {
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-  font-weight: 800;
-  letter-spacing: -.018em;
-  text-shadow: 0 -.01em #fff, .012em .024em #bac1d0, .021em .045em #8296c0, .044em .075em .07em #13295163;
-}
 
 [data-scene="risograph"] { --paper: #fae6cd; --ink: #2a3388 }
 [data-scene="risograph"] h1 {
@@ -391,7 +339,6 @@ h1 span { pointer-events: none }
   font-weight: 900;
   font-style: italic;
   letter-spacing: -.024em;
-  text-shadow: .026em .02em #ee554c;
 }
 [data-scene="risograph"] h1 span { rotate: -4deg }
 
@@ -408,3 +355,67 @@ h1 span { pointer-events: none }
 [data-scene="ticket"] { --paper: #ffcf4b; --ink: #241719 }
 [data-scene="ticket"] h1 { font: 900 min(22vw, 34vh)/.9 Impact, "Arial Black", Arial, sans-serif; letter-spacing: .012em }
 [data-scene="ticket"] h1 span { scale: .88 1.52 }
+
+main pre {
+  display: none;
+  grid-area: 1 / 1;
+  margin: 0;
+  font: 700 min(3.14vw, 7vh)/1 "Courier New", monospace;
+}
+[data-scene="ascii"] { --paper: #161b18; --ink: #cfea91 }
+[data-scene="ascii"] h1 { opacity: 0 }
+[data-scene="ascii"] pre { display: block }
+
+[data-scene="landscape"] { --paper: #f3e5d0; --ink: #213c67 }
+[data-scene="landscape"] h1 { font-weight: 900; letter-spacing: -.018em }
+[data-scene="landscape"] h1 span {
+  padding: .14em .16em;
+  color: transparent;
+  background: #365883 url("landscape.webp") center 52% / cover;
+  background-clip: text;
+}
+
+[data-scene="upside-down"] { --paper: #ef5242; --ink: #371b20 }
+[data-scene="upside-down"] h1 { font-family: Georgia, serif; font-style: italic; font-weight: 700; letter-spacing: -.041em }
+[data-scene="upside-down"] h1 span { rotate: 180deg }
+
+[data-scene="mirror"] { --paper: #24563d; --ink: #e3edc7 }
+[data-scene="mirror"] h1 { font-weight: 850; letter-spacing: -.033em }
+[data-scene="mirror"] h1 span { scale: -1 1 }
+
+[data-scene="backwards"] { --paper: #e6f25e; --ink: #29311c }
+[data-scene="backwards"] h1 { font-family: Impact, "Arial Black", sans-serif; font-weight: 900; letter-spacing: .015em }
+[data-scene="backwards"] h1 span { scale: 1 1.26 }
+
+[data-scene="punch-card"] { --paper: #ead3ae; --ink: #5c3129 }
+[data-scene="punch-card"] h1 { font-family: "Courier New", monospace; font-weight: 900; letter-spacing: -.046em }
+[data-scene="punch-card"] h1 span {
+  padding: .11em .14em;
+  color: transparent;
+  background: radial-gradient(circle, var(--ink) 40%, transparent 47%) 0 0 / .044em .044em;
+  background-clip: text;
+}
+
+[data-scene="off-register"] { --paper: #efe3cf; --ink: #233366 }
+[data-scene="off-register"] h1 { font-weight: 900; letter-spacing: -.02em }
+[data-scene="off-register"] h1::after {
+  content: "";
+  position: absolute;
+  top: 56%;
+  left: 4%;
+  width: 93%;
+  height: .045em;
+  background: #f04133;
+  rotate: -3deg;
+  transform-origin: left;
+  animation: ink-sweep .45s .13s backwards;
+}
+
+[data-scene="redaction"] { --paper: #302141; --ink: #f0e6ff }
+[data-scene="redaction"] h1 { font-family: Georgia, serif; font-weight: 700; letter-spacing: -.027em }
+[data-scene="redaction"] h1 span {
+  padding: .12em .16em;
+  color: transparent;
+  background: linear-gradient(#f0e6ff 48%, #f77db8 48% 62%, #f0e6ff 62%);
+  background-clip: text;
+}
